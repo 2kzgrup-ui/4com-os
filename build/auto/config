@@ -19,7 +19,7 @@ lb config noauto \
   --iso-publisher "4COM OS Project" \
   --iso-volume "4COM_OS_010" \
   --bootappend-live "boot=live components username=4com locales=pt_BR.UTF-8 keyboard-layouts=br" \
-  --uefi-secure-boot auto \
   --source false
 
 printf '%s\n' "4COM OS: live-build configurado para ${DEBIAN_SUITE}/${LB_ARCHITECTURES}" >&2
+
