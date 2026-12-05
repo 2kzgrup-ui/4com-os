@@ -10,8 +10,8 @@ lb config noauto \
   --architectures "${LB_ARCHITECTURES}" \
   --binary-images iso-hybrid \
   --archive-areas "main contrib non-free-firmware" \
-  --firmware-binary true \
-  --firmware-chroot true \
+  --firmware-binary false \
+  --firmware-chroot false \
   --apt-recommends true \
   --apt-indices false \
   --debian-installer false \
