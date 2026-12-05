@@ -1,5 +1,6 @@
 live-boot
 live-config
+live-config-systemd
 systemd-sysv
 dbus-x11
 lxqt-core
