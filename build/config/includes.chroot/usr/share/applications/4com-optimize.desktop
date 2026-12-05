@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=4COM Optimize
+Comment=Veja o uso de recursos e escolha um perfil visual
+Exec=4com-optimize
+Icon=utilities-system-monitor
+Terminal=true
+Categories=System;Utility;

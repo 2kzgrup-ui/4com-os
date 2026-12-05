@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+
+if [ "$(id -u)" -ne 0 ]; then
+  if command -v pkexec >/dev/null 2>&1; then
+    exec pkexec /usr/local/bin/4com-update
+  fi
+  printf '%s\n' 'Execute este programa com sudo.' >&2
+  exit 1
+fi
+
+if command -v whiptail >/dev/null 2>&1; then
+  whiptail --yesno 'Verificar e instalar atualizações oficiais do Debian agora?' 9 68 || exit 0
+fi
+
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get -y upgrade
+
+if command -v whiptail >/dev/null 2>&1; then
+  whiptail --msgbox 'Atualização concluída.' 8 48
+else
+  printf '%s\n' 'Atualização concluída.'
+fi

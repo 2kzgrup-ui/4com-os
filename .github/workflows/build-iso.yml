@@ -1,0 +1,39 @@
+name: Build 4COM OS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "**"
+      - ".github/workflows/build-iso.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Debian Live ISO
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Install live-build dependencies
+        run: sudo bash scripts/install-build-deps.sh
+
+      - name: Build ISO
+        run: sudo env CLEAN_BUILD=1 VERSION=0.1.0 bash scripts/build-iso.sh
+
+      - name: Verify ISO checksum
+        run: cd dist && sha256sum -c *.iso.sha256
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: 4com-os-0.1.0-amd64
+          path: |
+            dist/*.iso
+            dist/*.sha256
+          if-no-files-found: error
+          retention-days: 14

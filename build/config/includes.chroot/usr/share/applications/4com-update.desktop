@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=4COM Update
+Comment=Atualize o sistema com os repositórios Debian
+Exec=4com-update
+Icon=system-software-update
+Terminal=true
+Categories=System;Settings;

@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+install -d -m 0755 /usr/local/share/4com-os
+chmod 0755 /usr/local/bin/4com-* 2>/dev/null || true
+
+if getent group sudo >/dev/null 2>&1 && ! grep -q '^%sudo' /etc/sudoers; then
+  printf '%%sudo ALL=(ALL:ALL) ALL\n' >> /etc/sudoers
+fi

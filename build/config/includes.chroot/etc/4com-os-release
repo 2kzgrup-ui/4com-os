@@ -1,0 +1,7 @@
+NAME="4COM OS"
+ID=4com
+ID_LIKE=debian
+VERSION="0.1.0"
+VERSION_ID="0.1"
+PRETTY_NAME="4COM OS 0.1.0"
+HOME_URL="https://github.com/4com-os/4com-os"

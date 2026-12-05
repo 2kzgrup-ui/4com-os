@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+# Fase 1: manter o desktop leve. A sessão LXQt já gerencia painel e wallpaper;
+# este ponto de entrada existe para futuras extensões do 4COM Desktop.
+if command -v openbox >/dev/null 2>&1; then
+  openbox --reconfigure >/dev/null 2>&1 || true
+fi

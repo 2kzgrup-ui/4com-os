@@ -1,0 +1,17 @@
+# Build output and live-build working directories
+build/cache/
+build/chroot/
+build/binary/
+build/bootstrap/
+build/staging/
+build/tftp/
+build/.build/
+dist/*.iso
+dist/*.sha256
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini

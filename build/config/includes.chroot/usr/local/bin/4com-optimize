@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+
+RAM="$(free -h | awk '/^Mem:/ {print $3 " usados de " $2}')"
+CPU="$(uptime | sed 's/.*load average: //')"
+
+if ! command -v whiptail >/dev/null 2>&1; then
+  printf 'RAM: %s\nCarga: %s\n' "${RAM}" "${CPU}"
+  exit 0
+fi
+
+PROFILE="$(whiptail --title '4COM Optimize' --menu "RAM: ${RAM}\nCarga: ${CPU}\n\nEscolha um perfil visual" 16 76 4 \
+  'economico' 'Sem efeitos; prioridade para hardware antigo' \
+  'equilibrado' 'Efeitos discretos e boa resposta' \
+  'visual' 'Permite compositor quando disponível' \
+  'cancelar' 'Não alterar' 3>&1 1>&2 2>&3)" || exit 0
+
+case "${PROFILE}" in
+  economico)
+    pkill -x picom 2>/dev/null || true
+    openbox --reconfigure >/dev/null 2>&1 || true
+    whiptail --msgbox 'Perfil Econômico aplicado. Nenhum serviço essencial foi desativado.' 8 64
+    ;;
+  equilibrado)
+    pkill -x picom 2>/dev/null || true
+    openbox --reconfigure >/dev/null 2>&1 || true
+    whiptail --msgbox 'Perfil Equilibrado aplicado.' 8 64
+    ;;
+  visual)
+    if command -v picom >/dev/null 2>&1; then
+      picom --daemon >/dev/null 2>&1 || true
+    fi
+    whiptail --msgbox 'Perfil Visual aplicado quando o compositor está disponível.' 8 64
+    ;;
+esac

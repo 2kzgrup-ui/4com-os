@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+
+DEBIAN_SUITE="${DEBIAN_SUITE:-trixie}"
+LB_ARCHITECTURES="${LB_ARCHITECTURES:-amd64}"
+
+lb config noauto \
+  --mode debian \
+  --distribution "${DEBIAN_SUITE}" \
+  --architectures "${LB_ARCHITECTURES}" \
+  --binary-images iso-hybrid \
+  --archive-areas "main contrib non-free-firmware" \
+  --firmware-binary true \
+  --firmware-chroot true \
+  --apt-recommends true \
+  --debian-installer false \
+  --memtest none \
+  --iso-application "4COM OS" \
+  --iso-publisher "4COM OS Project" \
+  --iso-volume "4COM_OS_010" \
+  --bootappend-live "boot=live components username=4com locales=pt_BR.UTF-8 keyboard-layouts=br" \
+  --uefi-secure-boot auto \
+  --source false
+
+printf '%s\n' "4COM OS: live-build configurado para ${DEBIAN_SUITE}/${LB_ARCHITECTURES}" >&2

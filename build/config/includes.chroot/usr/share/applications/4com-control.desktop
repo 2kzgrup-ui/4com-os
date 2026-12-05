@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=4COM Control
+Comment=Configurações principais do 4COM OS
+Exec=4com-control
+Icon=preferences-system
+Terminal=true
+Categories=Settings;System;
