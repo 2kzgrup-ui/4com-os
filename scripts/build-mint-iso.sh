@@ -68,5 +68,5 @@ xorriso -indev "${SOURCE_ISO}" -outdev "${OUTPUT}" \
   -map "${WORK_DIR}/iso/md5sum.txt" /md5sum.txt \
   -boot_image any replay -commit
 
-sha256sum "${OUTPUT}" > "${OUTPUT}.sha256"
+(cd "${DIST_DIR}" && sha256sum "$(basename "${OUTPUT}")" > "$(basename "${OUTPUT}").sha256")
 printf '%s\n' "ISO Mint 4COM criada: ${OUTPUT}"
