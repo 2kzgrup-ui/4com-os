@@ -12,26 +12,24 @@ permissions:
 
 jobs:
   build:
-    name: Build Debian Live ISO
+    name: Build 4COM OS Mint Cinnamon ISO
     runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout source
         uses: actions/checkout@v7
 
-      - name: Build ISO in Debian Trixie container
+      - name: Build ISO from official Linux Mint image
         run: >-
           docker run --privileged --rm
           -v "${{ github.workspace }}:/workspace"
           -w /workspace
-          debian:trixie
+          ubuntu:24.04
           bash -euxo pipefail -c
           'apt-get update &&
           DEBIAN_FRONTEND=noninteractive apt-get install -y
-          live-build debootstrap squashfs-tools xorriso
-          grub-pc-bin grub-efi-amd64-bin mtools dosfstools
-          rsync ca-certificates git &&
-          CLEAN_BUILD=1 VERSION=0.1.0 bash scripts/build-iso.sh'
+          squashfs-tools xorriso curl rsync ca-certificates &&
+          bash scripts/build-mint-iso.sh'
 
       - name: Verify ISO checksum
         run: cd dist && sha256sum -c *.iso.sha256
@@ -39,7 +37,7 @@ jobs:
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v7
         with:
-          name: 4com-os-0.1.0-amd64
+          name: 4com-os-mint-cinnamon-0.1.0-amd64
           path: |
             dist/*.iso
             dist/*.sha256
