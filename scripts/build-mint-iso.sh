@@ -42,16 +42,15 @@ SQUASHFS="${WORK_DIR}/iso/casper/filesystem.squashfs"
 unsquashfs -no-progress -d "${WORK_DIR}/rootfs" "${SQUASHFS}"
 rsync -a "${PROJECT_ROOT}/build/config/includes.chroot/" "${WORK_DIR}/rootfs/"
 
+# O Mint cria o usuário live e configura o autologin via casper. Não sobrescrever
+# essa conta com a configuração de login da variante Debian anterior.
+rm -f "${WORK_DIR}/rootfs/etc/lightdm/lightdm.conf.d/50-4com.conf"
+
 install -d -m 0755 "${WORK_DIR}/rootfs/usr/local/share/4com-os"
 install -d -m 0755 "${WORK_DIR}/rootfs/usr/share/backgrounds/4com-os"
 install -m 0644 "${PROJECT_ROOT}/branding/4com-mark.svg" \
   "${WORK_DIR}/rootfs/usr/share/backgrounds/4com-os/4com-mark.svg"
 chmod 0755 "${WORK_DIR}/rootfs/usr/local/bin/4com-"* 2>/dev/null || true
-
-if [ -f "${WORK_DIR}/rootfs/etc/lightdm/lightdm.conf.d/50-4com.conf" ]; then
-  sed -i 's/^user-session=.*/user-session=cinnamon/' \
-    "${WORK_DIR}/rootfs/etc/lightdm/lightdm.conf.d/50-4com.conf"
-fi
 
 rm -f "${SQUASHFS}"
 mksquashfs "${WORK_DIR}/rootfs" "${SQUASHFS}" -comp xz -b 1048576 -noappend
