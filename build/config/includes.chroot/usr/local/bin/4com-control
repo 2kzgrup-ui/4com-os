@@ -2,24 +2,24 @@
 set -eu
 
 if ! command -v whiptail >/dev/null 2>&1; then
-  exec lxqt-config
+  exec cinnamon-settings
 fi
 
 while true; do
   CHOICE="$(whiptail --title '4COM Control' --menu 'Central de configurações' 15 72 6 \
     'rede' 'Abrir configurações de rede' \
-    'aparencia' 'Abrir aparência do LXQt' \
+    'aparencia' 'Abrir aparência do Cinnamon' \
     'energia' 'Abrir energia e sessão' \
     'arquivos' 'Abrir pasta pessoal' \
-    'recarregar' 'Recarregar o Openbox' \
+    'recarregar' 'Abrir configurações do Cinnamon' \
     'sair' 'Fechar' 3>&1 1>&2 2>&3)"
 
   case "${CHOICE}" in
     rede) nm-connection-editor >/dev/null 2>&1 & ;;
-    aparencia) lxqt-config-appearance >/dev/null 2>&1 & ;;
-    energia) lxqt-config-powermanagement >/dev/null 2>&1 & ;;
-    arquivos) pcmanfm-qt "${HOME}" >/dev/null 2>&1 & ;;
-    recarregar) openbox --reconfigure >/dev/null 2>&1 || true ;;
+    aparencia) cinnamon-settings backgrounds >/dev/null 2>&1 & ;;
+    energia) cinnamon-settings power >/dev/null 2>&1 & ;;
+    arquivos) nemo "${HOME}" >/dev/null 2>&1 & ;;
+    recarregar) cinnamon-settings general >/dev/null 2>&1 & ;;
     sair) exit 0 ;;
   esac
 done

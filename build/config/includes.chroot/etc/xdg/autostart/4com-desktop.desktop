@@ -3,5 +3,5 @@ Type=Application
 Name=4COM Desktop
 Comment=Inicialização leve do ambiente 4COM OS
 Exec=/usr/local/bin/4com-desktop
-OnlyShowIn=LXQt;
+OnlyShowIn=Cinnamon;
 X-GNOME-Autostart-enabled=true

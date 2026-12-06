@@ -50,7 +50,19 @@ install -d -m 0755 "${WORK_DIR}/rootfs/usr/local/share/4com-os"
 install -d -m 0755 "${WORK_DIR}/rootfs/usr/share/backgrounds/4com-os"
 install -m 0644 "${PROJECT_ROOT}/branding/4com-mark.svg" \
   "${WORK_DIR}/rootfs/usr/share/backgrounds/4com-os/4com-mark.svg"
+install -m 0644 "${PROJECT_ROOT}/branding/4com-wallpaper.svg" \
+  "${WORK_DIR}/rootfs/usr/share/backgrounds/4com-os/4com-wallpaper.svg"
+install -d -m 0755 "${WORK_DIR}/rootfs/usr/share/icons/hicolor/scalable/apps"
+install -m 0644 "${PROJECT_ROOT}/branding/4com-mark.svg" \
+  "${WORK_DIR}/rootfs/usr/share/icons/hicolor/scalable/apps/4com-mark.svg"
 chmod 0755 "${WORK_DIR}/rootfs/usr/local/bin/4com-"* 2>/dev/null || true
+
+while IFS= read -r -d '' desktop; do
+  if grep -q '^Name=Install Linux Mint' "${desktop}"; then
+    sed -i 's/^Name=Install Linux Mint/Name=Install 4COM OS/' "${desktop}"
+    sed -i 's/^Icon=.*/Icon=4com-mark/' "${desktop}"
+  fi
+done < <(find "${WORK_DIR}/rootfs/usr/share/applications" -type f -name '*.desktop' -print0)
 
 rm -f "${SQUASHFS}"
 mksquashfs "${WORK_DIR}/rootfs" "${SQUASHFS}" -comp xz -b 1048576 -noappend

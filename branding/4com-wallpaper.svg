@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="0.55" stop-color="#102f4a"/>
+      <stop offset="1" stop-color="#0a6072"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="70%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#33d6c5" stop-opacity="0.48"/>
+      <stop offset="1" stop-color="#33d6c5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+  <g fill="none" stroke="#65ead9" stroke-opacity="0.18" stroke-width="2">
+    <path d="M0 820 L480 340 L950 810 L1450 310 L1920 780"/>
+    <path d="M0 900 L480 420 L950 890 L1450 390 L1920 860"/>
+    <path d="M140 1080 L650 570 L1140 1060 L1660 540"/>
+  </g>
+  <g transform="translate(960 500)">
+    <circle r="142" fill="#07111f" fill-opacity="0.72" stroke="#65ead9" stroke-width="6"/>
+    <path d="M-68-70h42v78c0 32 18 50 46 50s46-18 46-50v-78h42v84c0 58-35 94-88 94s-88-36-88-94z" fill="#65ead9"/>
+    <path d="M-86-70h38v32h-38zM48-70h38v32H48z" fill="#65ead9"/>
+  </g>
+  <text x="960" y="760" fill="#ffffff" font-family="sans-serif" font-size="82" font-weight="700" text-anchor="middle" letter-spacing="12">4COM OS</text>
+  <text x="960" y="830" fill="#b3fff6" font-family="sans-serif" font-size="26" text-anchor="middle" letter-spacing="6">SISTEMA PERSONALIZADO</text>
+</svg>

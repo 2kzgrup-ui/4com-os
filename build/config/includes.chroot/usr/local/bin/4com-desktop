@@ -1,8 +1,10 @@
 #!/bin/sh
 set -eu
 
-# Fase 1: manter o desktop leve. A sessão LXQt já gerencia painel e wallpaper;
-# este ponto de entrada existe para futuras extensões do 4COM Desktop.
-if command -v openbox >/dev/null 2>&1; then
-  openbox --reconfigure >/dev/null 2>&1 || true
+WALLPAPER="file:///usr/share/backgrounds/4com-os/4com-wallpaper.svg"
+
+if command -v gsettings >/dev/null 2>&1; then
+  gsettings set org.cinnamon.desktop.background picture-uri "${WALLPAPER}" || true
+  gsettings set org.cinnamon.desktop.background picture-uri-dark "${WALLPAPER}" || true
+  gsettings set org.cinnamon.desktop.background picture-options "zoom" || true
 fi

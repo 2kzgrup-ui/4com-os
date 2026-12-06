@@ -17,19 +17,15 @@ PROFILE="$(whiptail --title '4COM Optimize' --menu "RAM: ${RAM}\nCarga: ${CPU}\n
 
 case "${PROFILE}" in
   economico)
-    pkill -x picom 2>/dev/null || true
-    openbox --reconfigure >/dev/null 2>&1 || true
+    gsettings set org.cinnamon.desktop.interface enable-animations false 2>/dev/null || true
     whiptail --msgbox 'Perfil Econômico aplicado. Nenhum serviço essencial foi desativado.' 8 64
     ;;
   equilibrado)
-    pkill -x picom 2>/dev/null || true
-    openbox --reconfigure >/dev/null 2>&1 || true
+    gsettings set org.cinnamon.desktop.interface enable-animations true 2>/dev/null || true
     whiptail --msgbox 'Perfil Equilibrado aplicado.' 8 64
     ;;
   visual)
-    if command -v picom >/dev/null 2>&1; then
-      picom --daemon >/dev/null 2>&1 || true
-    fi
+    gsettings set org.cinnamon.desktop.interface enable-animations true 2>/dev/null || true
     whiptail --msgbox 'Perfil Visual aplicado quando o compositor está disponível.' 8 64
     ;;
 esac
