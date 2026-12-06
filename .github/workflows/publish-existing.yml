@@ -20,12 +20,17 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Download validated ISO artifact
-        uses: actions/download-artifact@v4
-        with:
-          artifact-ids: 15987429968
-          github-token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          path: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dist
+          curl -L --fail
+          -H "Authorization: Bearer ${GH_TOKEN}"
+          -H "Accept: application/vnd.github+json"
+          -o /tmp/4com-artifact.zip
+          "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/15987429968/zip"
+          unzip -q /tmp/4com-artifact.zip -d dist
+          test -f dist/4com-os-mint-cinnamon-0.1.0-amd64.iso
 
       - name: Prepare direct-download parts
         run: |
