@@ -47,6 +47,7 @@ jobs:
       - name: Split ISO for direct download
         run: |
           ISO="dist/4com-os-mint-cinnamon-0.1.0-amd64.iso"
+          sudo chmod u+rw "${ISO}"
           split -b 1500M -d -a 2 "${ISO}" "${ISO}.part."
           cp scripts/join-4com-iso.bat dist/
 
