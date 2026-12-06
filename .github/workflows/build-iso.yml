@@ -8,7 +8,7 @@ on:
       - ".github/workflows/build-iso.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -43,3 +43,15 @@ jobs:
             dist/*.sha256
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish direct download release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release delete 4com-os-mint-latest --yes --cleanup-tag || true;
+          gh release create 4com-os-mint-latest
+          dist/4com-os-mint-cinnamon-0.1.0-amd64.iso
+          dist/4com-os-mint-cinnamon-0.1.0-amd64.iso.sha256
+          --title "4COM OS Mint Cinnamon - latest"
+          --notes "ISO personalizada baseada no Linux Mint Cinnamon."
+
