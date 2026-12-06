@@ -1,0 +1,49 @@
+name: Publish 4COM OS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/publish-existing.yml"
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    name: Publish existing 4COM OS ISO
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Download validated ISO artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 15987429968
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          path: dist
+
+      - name: Prepare direct-download parts
+        run: |
+          ISO="dist/4com-os-mint-cinnamon-0.1.0-amd64.iso"
+          test -f "${ISO}"
+          chmod u+rw "${ISO}"
+          split -b 1500M -d -a 2 "${ISO}" "${ISO}.part."
+          cp scripts/join-4com-iso.bat dist/
+
+      - name: Publish direct download release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release delete 4com-os-mint-latest --yes --cleanup-tag || true;
+          gh release create 4com-os-mint-latest
+          dist/4com-os-mint-cinnamon-0.1.0-amd64.iso.part.00
+          dist/4com-os-mint-cinnamon-0.1.0-amd64.iso.part.01
+          dist/4com-os-mint-cinnamon-0.1.0-amd64.iso.sha256
+          dist/join-4com-iso.bat
+          --title "4COM OS Mint Cinnamon - latest"
+          --notes "ISO personalizada baseada no Linux Mint Cinnamon."
